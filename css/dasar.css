@@ -1,0 +1,539 @@
+/* ==========================================================
+   dasar.css  -  Gaya DASAR yang dipakai semua halaman
+   ----------------------------------------------------------
+   Berisi: warna (variabel), reset, teks, tombol, kartu, label,
+   bilah progres, form, tab, tabel, dan notifikasi.
+   Dimuat PERTAMA, sebelum layout.css dan CSS halaman.
+   ========================================================== */
+
+/* ---------- Variabel warna (dari wireframe SAINITY) ----------
+   Mengubah warna di sini akan mengubah seluruh website. */
+:root {
+  --navy: #0b1626;          /* biru tua: header, footer, hero */
+  --navy-terang: #1b2d47;
+  --cyan: #8ee3f5;          /* cyan: tombol utama, aksen */
+  --cyan-muda: #e0f7fc;     /* latar label dan kotak aktif */
+  --biru: #0099c6;          /* isi bilah progres */
+  --biru-teks: #00769a;     /* teks biru yang kontrasnya cukup */
+  --latar: #f1f5f9;         /* latar halaman */
+  --putih: #ffffff;
+  --garis: #bec8d4;         /* garis tepi kartu */
+  --garis-muda: #d5dde6;
+  --teks: #1e293b;
+  --teks-redup: #5b6b7f;
+  --hijau: #16a34a;
+  --hijau-muda: #dcfce7;
+  --hijau-tua: #15803d;
+  --oranye: #f97316;
+  --oranye-muda: #ffedd5;
+  --oranye-teks: #c2410c;
+  --merah: #dc2626;
+  --merah-muda: #fee2e2;
+  --radius: 12px;
+  --lebar-maks: 1120px;
+}
+
+/* ---------- Reset sederhana ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--teks);
+  background: var(--latar);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Teks ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+  color: var(--teks);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--biru-teks);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--biru);
+  outline-offset: 2px;
+}
+
+.teks-redup { color: var(--teks-redup); }
+.teks-kecil { font-size: 0.875rem; }
+.teks-tengah { text-align: center; }
+
+/* Teks yang hanya dibaca oleh pembaca layar */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Pembungkus isi halaman ---------- */
+.container {
+  width: 100%;
+  max-width: var(--lebar-maks);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bagian {
+  padding: 32px 0 8px;
+}
+
+.judul-halaman {
+  padding: 24px 0 8px;
+}
+
+.judul-halaman p {
+  color: var(--teks-redup);
+  margin: 0;
+}
+
+/* Remah roti (breadcrumb) */
+.remah {
+  font-size: 0.9rem;
+  color: var(--teks-redup);
+  padding-top: 20px;
+}
+
+.remah a {
+  color: var(--teks-redup);
+  text-decoration: none;
+}
+
+.remah a:hover {
+  text-decoration: underline;
+}
+
+.remah .pemisah {
+  margin: 0 6px;
+}
+
+/* ---------- Grid sederhana ---------- */
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- Tombol ---------- */
+.tombol {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--garis);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--teks);
+  background: var(--putih);
+}
+
+.tombol:hover {
+  filter: brightness(0.96);
+}
+
+.tombol:disabled,
+.tombol[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tombol-cyan {
+  background: var(--cyan);
+  border-color: var(--biru);
+  color: var(--navy);
+}
+
+.tombol-gelap {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--cyan);
+}
+
+.tombol-garis {
+  background: var(--putih);
+  border-color: var(--garis);
+}
+
+.tombol-bahaya {
+  background: var(--putih);
+  border-color: var(--merah);
+  color: var(--merah);
+}
+
+.tombol-kecil {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Kartu ---------- */
+.kartu {
+  background: var(--putih);
+  border: 2px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.kartu h2,
+.kartu h3 {
+  margin-bottom: 12px;
+}
+
+.kotak-info {
+  max-width: 640px;
+  margin: 32px auto;
+  text-align: center;
+}
+
+/* ---------- Label (tag) ---------- */
+.label {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.label-sd,
+.label-smp,
+.label-sma {
+  background: var(--cyan-muda);
+  color: var(--biru-teks);
+}
+
+.label-kesulitan {
+  background: var(--oranye-muda);
+  color: var(--oranye-teks);
+}
+
+.label-xp {
+  color: var(--biru-teks);
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------- Bilah progres ---------- */
+.bar {
+  height: 10px;
+  background: var(--garis-muda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-isi {
+  height: 100%;
+  min-width: 6px;
+  background: var(--biru);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.bar-tebal {
+  height: 14px;
+}
+
+/* ---------- Form ---------- */
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--garis);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--teks);
+  background: var(--putih);
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--biru);
+  flex-shrink: 0;
+}
+
+.baris-form {
+  margin-bottom: 16px;
+}
+
+.pesan {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.pesan-salah {
+  background: var(--merah-muda);
+  color: #991b1b;
+}
+
+.pesan-benar {
+  background: var(--hijau-muda);
+  color: var(--hijau-tua);
+}
+
+/* ---------- Tab ---------- */
+.tab-daftar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tab {
+  padding: 8px 18px;
+  border: 2px solid var(--garis);
+  border-radius: 8px;
+  background: var(--putih);
+  font: inherit;
+  font-weight: 700;
+  color: var(--teks);
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--cyan-muda);
+}
+
+.tab.aktif {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--cyan);
+}
+
+/* ---------- Tabel ---------- */
+.tabel-bungkus {
+  overflow-x: auto;
+}
+
+table.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--putih);
+}
+
+table.tabel th,
+table.tabel td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--garis-muda);
+  vertical-align: top;
+}
+
+table.tabel th {
+  background: var(--cyan-muda);
+  font-size: 0.9rem;
+}
+
+table.tabel tr.baris-saya td {
+  background: var(--cyan-muda);
+  font-weight: 700;
+}
+
+/* ---------- Notifikasi kecil (toast) ---------- */
+#toast-wadah {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  background: var(--navy);
+  color: var(--cyan);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(11, 22, 38, 0.3);
+  transition: opacity 0.4s ease;
+}
+
+.toast.hilang {
+  opacity: 0;
+}
+
+/* ---------- Penanda centang (kotak misi) ---------- */
+.centang {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--teks-redup);
+  border-radius: 5px;
+  background: var(--putih);
+  flex-shrink: 0;
+}
+
+.centang.selesai {
+  background: var(--hijau) url("../assets/icons/check.svg") center / 100% no-repeat;
+  border-color: var(--hijau);
+}
+
+/* ---------- Gaya kecil yang dipakai banyak halaman ---------- */
+.teks-biru {
+  color: var(--biru-teks);
+  font-weight: 700;
+}
+
+.status-selesai {
+  color: var(--hijau-tua);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.status-belum {
+  color: var(--teks-redup);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.status-telat {
+  color: var(--merah);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.pesan-info {
+  background: var(--cyan-muda);
+  color: var(--navy);
+  border: 1px solid var(--biru);
+  font-weight: 400;
+}
+
+.label-benar {
+  background: var(--hijau-muda);
+  color: var(--hijau-tua);
+}
+
+.label-salah {
+  background: var(--merah-muda);
+  color: #991b1b;
+}
+
+.daftar-biasa {
+  margin: 0 0 12px;
+  padding-left: 1.2rem;
+}
+
+.daftar-biasa li {
+  margin-bottom: 4px;
+}
+
+.baris-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jarak-atas {
+  margin-top: 16px;
+}
+
+.lebar-penuh {
+  width: 100%;
+}
+
+/* Kelompok kotak centang / pilihan (filter katalog, form) */
+.kelompok-filter {
+  border: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.kelompok-filter legend {
+  font-weight: 800;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.pilihan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+/* ---------- Responsif dasar ---------- */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  h1 { font-size: 1.6rem; }
+  .container { padding: 0 16px; }
+  .grid-2,
+  .grid-3,
+  .grid-4 { grid-template-columns: 1fr; }
+}
