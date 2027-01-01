@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img" font-family="Arial, sans-serif"><rect width="600" height="240" fill="#f8fafc"/>
+<rect x="0" y="170" width="600" height="70" fill="#cbd5e1"/><rect x="0" y="170" width="600" height="6" fill="#94a3b8"/>
+<rect x="230" y="95" width="140" height="75" rx="8" fill="#0099c6"/><text x="300" y="142" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Balok</text>
+<path d="M375 132h120" stroke="#f97316" stroke-width="9"/><path d="M495 114l32 18-32 18z" fill="#f97316"/><text x="460" y="108" font-size="20" font-weight="700" fill="#f97316" text-anchor="middle">F₁ = 10 N</text>
+<path d="M225 132h-60" stroke="#0b1626" stroke-width="9"/><path d="M165 114l-32 18 32 18z" fill="#0b1626"/><text x="150" y="108" font-size="20" font-weight="700" fill="#0b1626" text-anchor="middle">F₂ = 4 N</text></svg>
