@@ -1,0 +1,216 @@
+/* ==========================================================
+   layout.css  -  Kerangka yang SAMA di semua halaman
+   ----------------------------------------------------------
+   Berisi: header (bilah navigasi), menu hamburger, footer.
+   Dimuat KEDUA, setelah dasar.css.
+   ========================================================== */
+
+/* ---------- Header / bilah navigasi ---------- */
+.header-situs {
+  background: var(--navy);
+  color: var(--putih);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-isi {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--putih);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.menu-utama {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.menu-utama a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  min-height: 64px;
+  color: #c9d6e6;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.menu-utama a:hover {
+  color: var(--putih);
+}
+
+/* Menu aktif: teks cyan dan garis bawah */
+.menu-utama a.aktif {
+  color: var(--cyan);
+  font-weight: 700;
+  border-bottom-color: var(--cyan);
+}
+
+.nav-akun {
+  display: flex;
+  align-items: center;
+}
+
+/* Indikator level dan XP (pengguna sudah masuk) */
+.indikator-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.indikator-level .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* Tombol hamburger: tersembunyi di desktop */
+.tombol-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  background: transparent;
+  border: 2px solid var(--cyan);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0 10px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tombol-menu span {
+  display: block;
+  height: 3px;
+  background: var(--cyan);
+  border-radius: 2px;
+}
+
+/* ---------- Footer ---------- */
+.footer-situs {
+  background: var(--navy);
+  color: #c9d6e6;
+  margin-top: 48px;
+  padding: 24px 0;
+}
+
+.footer-isi {
+  max-width: var(--lebar-maks);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.footer-menu a {
+  color: #dbe5f1;
+  text-decoration: none;
+}
+
+.footer-menu a:hover {
+  text-decoration: underline;
+}
+
+.footer-slogan {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+
+/* ---------- Tablet: menu dipadatkan ---------- */
+@media (max-width: 1100px) {
+  .header-isi { gap: 12px; }
+  .menu-utama a { padding: 0 8px; font-size: 0.9rem; }
+  .indikator-level { font-size: 0.8rem; }
+}
+
+/* ---------- Ponsel: menu menjadi hamburger ---------- */
+@media (max-width: 900px) {
+  .header-isi {
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    gap: 8px 12px;
+  }
+
+  .tombol-menu {
+    display: flex;
+    order: 3;
+    margin-left: 0;
+  }
+
+  .nav-akun {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .menu-utama {
+    order: 4;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding-bottom: 8px;
+  }
+
+  .header-situs.menu-terbuka .menu-utama {
+    display: flex;
+  }
+
+  .menu-utama a {
+    min-height: 44px;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    padding-left: 12px;
+  }
+
+  .menu-utama a.aktif {
+    border-left-color: var(--cyan);
+  }
+
+  .footer-isi {
+    padding: 0 16px;
+  }
+}
