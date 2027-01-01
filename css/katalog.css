@@ -1,0 +1,176 @@
+/* ==========================================================
+   katalog.css  -  Gaya khusus halaman KATALOG MATERI
+   Dimuat setelah dasar.css dan layout.css.
+   ========================================================== */
+
+/* ---------- Kolom pencarian ---------- */
+.form-cari {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.form-cari input {
+  flex: 1;
+  font-size: 1rem;
+  padding: 12px 14px;
+}
+
+.form-cari .tombol {
+  min-width: 96px;
+}
+
+/* ---------- Tata letak: filter kiri, hasil kanan ---------- */
+.katalog-tata {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel-filter {
+  padding: 16px;
+}
+
+.tombol-tautan {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  color: var(--biru-teks);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Info hasil dan pengurutan ---------- */
+.hasil-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hasil-info p {
+  margin: 0;
+}
+
+.hasil-info select {
+  width: auto;
+}
+
+/* ---------- Kartu topik ---------- */
+.kartu-topik {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  text-decoration: none;
+  color: var(--teks);
+}
+
+.kartu-topik:hover {
+  border-color: var(--biru);
+}
+
+.kartu-topik img {
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.kartu-topik h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.kartu-topik .meta {
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+  margin: 0;
+}
+
+.kartu-topik-bawah {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+.kartu-topik-bawah .xp {
+  color: var(--biru-teks);
+  font-weight: 700;
+}
+
+.tidak-ada {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 16px;
+}
+
+/* ---------- Paginasi ---------- */
+.paginasi {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.paginasi button {
+  min-width: 40px;
+  height: 40px;
+  border: 2px solid var(--garis);
+  border-radius: 8px;
+  background: var(--putih);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paginasi button.aktif {
+  background: var(--cyan);
+  border-color: var(--biru);
+}
+
+.paginasi button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1024px) {
+  .katalog-tata {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .katalog-hasil .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .katalog-tata {
+    grid-template-columns: 1fr;
+  }
+
+  .katalog-hasil .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-cari {
+    flex-direction: row;
+  }
+
+  .hasil-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hasil-info select {
+    width: 100%;
+  }
+}
