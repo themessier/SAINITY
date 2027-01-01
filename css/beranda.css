@@ -1,0 +1,295 @@
+/* ==========================================================
+   beranda.css  -  Gaya khusus halaman BERANDA (index.html)
+   Dimuat setelah dasar.css dan layout.css.
+   ========================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--navy);
+  color: var(--putih);
+  padding: 40px 0;
+}
+
+.hero-isi {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero h1 {
+  color: var(--putih);
+  font-size: 3.2rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+
+.hero-slogan {
+  color: var(--cyan);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.hero-deskripsi {
+  font-size: 1.1rem;
+  color: #dbe5f1;
+  max-width: 34rem;
+  margin-bottom: 28px;
+}
+
+.hero-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Maskot di dalam kartu agar latar putihnya tampak rapi di hero biru tua */
+.hero-gambar {
+  background: #fdfaf6;
+  border: 2px solid var(--garis);
+  border-radius: 16px;
+  padding: 8px;
+  max-width: 380px;
+  justify-self: end;
+  width: 100%;
+}
+
+.hero-gambar img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ---------- Kartu pilih jenjang ---------- */
+.kartu-jenjang {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--teks);
+}
+
+.kartu-jenjang h3 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.kartu-jenjang p {
+  margin: 0;
+  color: var(--teks-redup);
+}
+
+.kartu-jenjang:hover {
+  border-color: var(--biru);
+  background: var(--cyan-muda);
+}
+
+/* ---------- Kartu personal (setelah masuk) ---------- */
+#bagian-personal .kartu {
+  display: flex;
+  flex-direction: column;
+}
+
+.lanjut {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.lanjut-gambar {
+  width: 140px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--garis-muda);
+  flex-shrink: 0;
+}
+
+.lanjut-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lanjut-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.lanjut-info .bar {
+  margin: 8px 0 4px;
+}
+
+.lanjut-info .tombol {
+  margin-top: 8px;
+  float: right;
+}
+
+.stat-level {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stat-angka {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.stat-angka strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--biru-teks);
+  line-height: 1.1;
+}
+
+.stat-angka span {
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+}
+
+.daftar-misi-mini {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.daftar-misi-mini li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.daftar-misi-mini .misi-teks {
+  flex: 1;
+}
+
+.badge-baris {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.badge-satu img {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 4px;
+}
+
+.badge-satu span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+/* ---------- Topik populer ---------- */
+.kartu-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  text-decoration: none;
+  color: var(--teks);
+}
+
+.kartu-mini:hover {
+  border-color: var(--biru);
+}
+
+.kartu-mini img {
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.kartu-mini h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.kartu-mini-bawah {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.kartu-mini-bawah .xp {
+  color: var(--biru-teks);
+  font-weight: 700;
+}
+
+.kartu-mini-bawah .lihat {
+  color: var(--teks-redup);
+}
+
+/* ---------- Cara kerja ---------- */
+.daftar-cara {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cara {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cara h3 {
+  margin: 0;
+}
+
+.cara p {
+  margin: 0;
+  color: var(--teks-redup);
+  font-size: 0.9rem;
+}
+
+.cara-nomor {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--putih);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .hero-isi {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-gambar {
+    justify-self: center;
+    max-width: 300px;
+    order: -1;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .lanjut {
+    flex-direction: column;
+  }
+
+  .lanjut-gambar {
+    width: 100%;
+  }
+
+  .stat-angka {
+    gap: 20px;
+  }
+}
