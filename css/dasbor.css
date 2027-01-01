@@ -1,0 +1,159 @@
+/* ==========================================================
+   dasbor.css  -  Gaya untuk MISI, PERINGKAT, PROGRES, dan KELAS
+   Dimuat setelah dasar.css dan layout.css.
+   ========================================================== */
+
+/* ---------- Daftar misi ---------- */
+.daftar-misi {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.daftar-misi li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--garis-muda);
+}
+
+.daftar-misi li:last-child {
+  border-bottom: none;
+}
+
+.misi-teks {
+  flex: 1;
+}
+
+/* ---------- Progres Saya ---------- */
+.ringkas-angka {
+  margin-bottom: 16px;
+}
+
+.ringkas-angka .kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ringkas-angka strong {
+  font-size: 1.4rem;
+  color: var(--biru-teks);
+}
+
+.daftar-progres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.daftar-progres li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--garis-muda);
+}
+
+.daftar-progres li:last-child {
+  border-bottom: none;
+}
+
+.daftar-progres img {
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.progres-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.progres-info .bar {
+  margin: 6px 0 2px;
+}
+
+.progres-info a {
+  color: var(--teks);
+  text-decoration: none;
+}
+
+.daftar-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.daftar-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--garis-muda);
+}
+
+.daftar-log li:last-child {
+  border-bottom: none;
+}
+
+/* Tab XP dan Level: kartu bertumpuk perlu jarak */
+#isi-xp > .kartu,
+#isi-xp > .grid-2,
+#isi-ringkasan > .kartu,
+.tab-panel > .kartu {
+  margin-bottom: 16px;
+}
+
+/* ---------- Koleksi badge ---------- */
+.badge-kartu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.badge-kartu small {
+  color: var(--teks-redup);
+}
+
+.badge-kartu.terkunci {
+  background: #f8fafc;
+  border-style: dashed;
+}
+
+.badge-kartu.terkunci strong {
+  color: var(--teks-redup);
+}
+
+/* ---------- Kelas ---------- */
+.daftar-tugas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.daftar-tugas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--garis-muda);
+}
+
+.daftar-tugas li:last-child {
+  border-bottom: none;
+}
+
+.daftar-tugas p {
+  margin: 4px 0;
+}
+
+/* Tabel agar tetap terbaca di ponsel */
+table.tabel td .bar {
+  min-width: 120px;
+}
