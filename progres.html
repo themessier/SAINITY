@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAINITY: website pembelajaran IPAS dan sains berbasis gamifikasi untuk SD, SMP, dan SMA.">
+  <title>Progres Saya - SAINITY</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/dasbor.css">
+</head>
+<body data-halaman="progres">
+
+  <!-- ===== HEADER / BILAH NAVIGASI (sama di semua halaman) ===== -->
+  <header id="header-situs" class="header-situs">
+    <div class="header-isi">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-atom.svg" alt="" width="40" height="40">
+        <span>SAINITY</span>
+      </a>
+      <button id="tombol-menu" class="tombol-menu" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu-utama" class="menu-utama" aria-label="Menu utama">
+        <a href="index.html" data-menu="beranda">Beranda</a>
+        <a href="katalog.html" data-menu="katalog">Katalog Materi</a>
+        <a href="misi.html" data-menu="misi">Misi Belajar</a>
+        <a href="peringkat.html" data-menu="peringkat">Papan Peringkat</a>
+        <a href="progres.html" data-menu="progres">Progres Saya</a>
+        <a href="kelas.html" data-menu="kelas">Kelas</a>
+      </nav>
+      <!-- Diisi otomatis oleh app.js: tombol Masuk/Daftar atau indikator level dan XP -->
+      <div id="nav-akun" class="nav-akun"></div>
+    </div>
+  </header>
+
+  <main id="isi-utama">
+
+    <div class="container">
+      <div class="judul-halaman">
+        <h1>Progres Saya</h1>
+        <p>Pantau capaian belajarmu: progres topik, XP, level, badge, dan riwayat kuis.</p>
+      </div>
+
+      <div id="progres-tamu"></div>
+
+      <div id="progres-isi">
+        <div class="tab-daftar" role="tablist" aria-label="Bagian progres">
+          <button class="tab" type="button" role="tab" data-tab="ringkasan">Ringkasan Progres</button>
+          <button class="tab" type="button" role="tab" data-tab="xp">XP dan Level</button>
+          <button class="tab" type="button" role="tab" data-tab="badge">Koleksi Badge</button>
+          <button class="tab" type="button" role="tab" data-tab="riwayat">Riwayat Kuis</button>
+        </div>
+
+        <section class="tab-panel" data-panel="ringkasan" aria-labelledby="judul-ringkasan">
+          <h2 id="judul-ringkasan" class="sr-only">Ringkasan Progres</h2>
+          <div id="isi-ringkasan"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="xp" aria-labelledby="judul-xp">
+          <h2 id="judul-xp" class="sr-only">XP dan Level</h2>
+          <div id="isi-xp"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="badge" aria-labelledby="judul-koleksi">
+          <h2 id="judul-koleksi" class="sr-only">Koleksi Badge</h2>
+          <div id="isi-badge-koleksi"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="riwayat" aria-labelledby="judul-riwayat">
+          <div class="kartu">
+            <h2 id="judul-riwayat">Riwayat Kuis</h2>
+            <div id="isi-riwayat" class="tabel-bungkus"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (sama di semua halaman) ===== -->
+  <footer class="footer-situs">
+    <div class="footer-isi">
+      <nav class="footer-menu" aria-label="Menu footer">
+        <a href="bantuan.html">Bantuan</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="tentang.html">Tentang SAINITY</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="privasi.html">Kebijakan Privasi</a>
+      </nav>
+      <p class="footer-slogan">SAINITY &middot; Explore. Discover. Level Up.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: data dan fungsi umum dimuat lebih dulu ===== -->
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/vendor/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/progres.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAINITY: website pembelajaran IPAS dan sains berbasis gamifikasi untuk SD, SMP, dan SMA.">
+  <title>Tentang SAINITY</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/akun.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / BILAH NAVIGASI (sama di semua halaman) ===== -->
+  <header id="header-situs" class="header-situs">
+    <div class="header-isi">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-atom.svg" alt="" width="40" height="40">
+        <span>SAINITY</span>
+      </a>
+      <button id="tombol-menu" class="tombol-menu" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu-utama" class="menu-utama" aria-label="Menu utama">
+        <a href="index.html" data-menu="beranda">Beranda</a>
+        <a href="katalog.html" data-menu="katalog">Katalog Materi</a>
+        <a href="misi.html" data-menu="misi">Misi Belajar</a>
+        <a href="peringkat.html" data-menu="peringkat">Papan Peringkat</a>
+        <a href="progres.html" data-menu="progres">Progres Saya</a>
+        <a href="kelas.html" data-menu="kelas">Kelas</a>
+      </nav>
+      <!-- Diisi otomatis oleh app.js: tombol Masuk/Daftar atau indikator level dan XP -->
+      <div id="nav-akun" class="nav-akun"></div>
+    </div>
+  </header>
+
+  <main id="isi-utama">
+
+    <div class="container teks-halaman">
+      <nav class="remah" aria-label="Remah roti"><a href="index.html">Beranda</a><span class="pemisah">&rsaquo;</span><span>Tentang SAINITY</span></nav>
+
+      <section class="kartu tentang-kepala" aria-labelledby="judul-tentang">
+        <img src="assets/img/maskot-sainity.jpg" alt="Maskot SAINITY" width="220" height="220">
+        <div>
+          <h1 id="judul-tentang">Tentang SAINITY</h1>
+          <p class="hero-slogan teks-biru">Explore. Discover. Level Up.</p>
+          <p>SAINITY adalah website pembelajaran berbentuk learning management system (LMS) yang memuat materi, video, simulasi, kuis, misi belajar, poin pengalaman (XP), level, badge, dan progres belajar untuk mata pelajaran IPAS dan sains.</p>
+          <p>Nama dan slogannya menggambarkan alur belajar: pengguna menjelajahi konsep, menemukan pemahaman, lalu naik level.</p>
+        </div>
+      </section>
+
+      <div class="grid-2 baris-tentang">
+        <section class="kartu">
+          <h2>Tujuan</h2>
+          <ul class="daftar-biasa">
+            <li>Menyajikan materi, video, dan simulasi per jenjang dan per topik.</li>
+            <li>Menyediakan latihan dan kuis dengan umpan balik segera.</li>
+            <li>Meningkatkan motivasi melalui misi, XP, level, dan badge.</li>
+            <li>Menampilkan progres belajar bagi siswa dan guru.</li>
+            <li>Membantu guru mengelola kelas dan penugasan secara sederhana.</li>
+          </ul>
+        </section>
+        <section class="kartu">
+          <h2>Untuk Siapa?</h2>
+          <ul class="daftar-biasa">
+            <li><strong>Siswa SD/MI</strong> (kelas III&ndash;VI): IPAS dengan materi bergambar dan kuis ringan.</li>
+            <li><strong>Siswa SMP/MTs</strong> (kelas VII&ndash;IX): IPA dengan simulasi dan kuis bertingkat.</li>
+            <li><strong>Siswa SMA/MA</strong> (kelas X&ndash;XII): Fisika, Kimia, dan Biologi dengan penalaran kuantitatif.</li>
+            <li><strong>Guru</strong>: kelas, penugasan, dan laporan kelas.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="kartu">
+        <h2>Tentang Versi Ini</h2>
+        <p>Ini adalah prototipe front-end yang dibuat dari laporan analisis dan perancangan SAINITY. Akun online dan progres belajar (XP, level, badge) disimpan di database Firebase, sedangkan fitur kelas, peringkat, dan laporan guru masih memakai data contoh dan sedang dikembangkan agar ikut memakai database.</p>
+        <p>Simulasi interaktif ditautkan dari <strong>PhET Interactive Simulations</strong>, University of Colorado Boulder (<a href="https://phet.colorado.edu" target="_blank" rel="noopener">phet.colorado.edu</a>), dan mengikuti ketentuan lisensi sumbernya.</p>
+        <p class="teks-redup teks-kecil">Rancangan SAINITY disusun oleh Desy Amanda H, Program Studi Teknologi Pendidikan, Fakultas Keguruan dan Ilmu Pendidikan, Universitas Muhammadiyah Bone, 2026, untuk mata kuliah Pembelajaran Web.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (sama di semua halaman) ===== -->
+  <footer class="footer-situs">
+    <div class="footer-isi">
+      <nav class="footer-menu" aria-label="Menu footer">
+        <a href="bantuan.html">Bantuan</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="tentang.html">Tentang SAINITY</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="privasi.html">Kebijakan Privasi</a>
+      </nav>
+      <p class="footer-slogan">SAINITY &middot; Explore. Discover. Level Up.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: data dan fungsi umum dimuat lebih dulu ===== -->
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/vendor/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cloud.js"></script>
+</body>
+</html>

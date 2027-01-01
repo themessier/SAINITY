@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAINITY: website pembelajaran IPAS dan sains berbasis gamifikasi untuk SD, SMP, dan SMA.">
+  <title>Bantuan - SAINITY</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/akun.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / BILAH NAVIGASI (sama di semua halaman) ===== -->
+  <header id="header-situs" class="header-situs">
+    <div class="header-isi">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-atom.svg" alt="" width="40" height="40">
+        <span>SAINITY</span>
+      </a>
+      <button id="tombol-menu" class="tombol-menu" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu-utama" class="menu-utama" aria-label="Menu utama">
+        <a href="index.html" data-menu="beranda">Beranda</a>
+        <a href="katalog.html" data-menu="katalog">Katalog Materi</a>
+        <a href="misi.html" data-menu="misi">Misi Belajar</a>
+        <a href="peringkat.html" data-menu="peringkat">Papan Peringkat</a>
+        <a href="progres.html" data-menu="progres">Progres Saya</a>
+        <a href="kelas.html" data-menu="kelas">Kelas</a>
+      </nav>
+      <!-- Diisi otomatis oleh app.js: tombol Masuk/Daftar atau indikator level dan XP -->
+      <div id="nav-akun" class="nav-akun"></div>
+    </div>
+  </header>
+
+  <main id="isi-utama">
+
+    <div class="container teks-halaman">
+      <nav class="remah" aria-label="Remah roti"><a href="index.html">Beranda</a><span class="pemisah">&rsaquo;</span><span>Bantuan</span></nav>
+      <div class="judul-halaman"><h1>Bantuan</h1><p>Panduan singkat dan pertanyaan yang sering diajukan.</p></div>
+
+      <section class="kartu" aria-labelledby="judul-panduan">
+        <h2 id="judul-panduan">Panduan dan FAQ</h2>
+        <h3>Panduan memulai</h3>
+        <ol class="daftar-panduan">
+          <li><strong>Daftar atau masuk.</strong> Buka <a href="masuk.html">Masuk / Daftar</a>, lalu pilih jenjangmu. Kamu juga bisa mencoba Akun Demo.</li>
+          <li><strong>Pilih topik.</strong> Buka <a href="katalog.html">Katalog Materi</a>, cari atau saring topik, lalu klik kartu topik.</li>
+          <li><strong>Belajar bertahap.</strong> Setiap topik memiliki empat langkah: Materi, Video, Simulasi, dan Kuis.</li>
+          <li><strong>Kerjakan kuis.</strong> Pilih jawaban, tekan Periksa Jawaban, dan baca pembahasannya.</li>
+          <li><strong>Kumpulkan XP.</strong> Selesaikan <a href="misi.html">misi</a>, naikkan level, dan raih badge di <a href="progres.html">Progres Saya</a>.</li>
+          <li><strong>Belajar bersama.</strong> Gabung ke <a href="kelas.html">kelas</a> gurumu untuk melihat penugasan dan peringkat kelas.</li>
+        </ol>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <details class="faq">
+          <summary>Bagaimana cara mendapatkan XP?</summary>
+          <p>Selesaikan materi (10 XP), tonton video (15 XP), selesaikan simulasi (20 XP), jawab kuis dengan benar (5 XP per soal, maksimal 50 XP), dan raih bonus 20 XP bila skor kuis 80% atau lebih. Misi harian, misi mingguan, streak 7 hari, dan menuntaskan topik juga memberi XP.</p>
+        </details>
+        <details class="faq">
+          <summary>Mengapa XP saya sedikit ketika mengulang aktivitas?</summary>
+          <p>Mengulang aktivitas yang sama hanya memberi 25% dari XP biasa agar belajar tidak hanya mengejar poin. XP tidak pernah dikurangi, dan level tidak pernah turun.</p>
+        </details>
+        <details class="faq">
+          <summary>Bagaimana level dihitung?</summary>
+          <p>Ada tujuh level: Penjelajah (0 XP), Pengamat (100), Penyelidik (300), Peneliti (600), Penemu (1.000), Ilmuwan (1.500), dan Inovator (2.200 XP). Lihat detailnya di Progres Saya, tab XP dan Level.</p>
+        </details>
+        <details class="faq">
+          <summary>Apa arti tingkat penguasaan Mulai, Berkembang, Mahir, dan Tuntas?</summary>
+          <p>Tingkat diturunkan dari skor kuis terbaik: Mulai (di bawah 50%), Berkembang (50-79%), Mahir (80-89%), dan Tuntas (90% atau lebih dan seluruh langkah topik selesai).</p>
+        </details>
+        <details class="faq">
+          <summary>Mengapa video tidak tampil?</summary>
+          <p>Berkas video belum disertakan pada versi prototipe ini. Pemutar akan otomatis memutar video bila berkas MP4 diletakkan di folder assets/video dengan nama yang tertera pada halaman video. Tombol "Tandai sudah ditonton" tetap dapat dipakai.</p>
+        </details>
+        <details class="faq">
+          <summary>Simulasi tidak terbuka. Apa penyebabnya?</summary>
+          <p>Simulasi memakai PhET Interactive Simulations dari University of Colorado Boulder dan dibuka di tab baru, sehingga membutuhkan koneksi internet.</p>
+        </details>
+        <details class="faq">
+          <summary>Di mana data saya disimpan?</summary>
+          <p>Akun online disimpan di database (Firebase), sehingga progresmu ikut terbawa saat masuk dari perangkat lain. Akun Demo hanya disimpan di browser perangkat ini. Lihat Kebijakan Privasi untuk penjelasannya.</p>
+        </details>
+        <details class="faq">
+          <summary>Bagaimana cara bergabung ke kelas?</summary>
+          <p>Buka menu Kelas, lalu masukkan kode kelas dari gurumu. Untuk mencoba, gunakan kode IPA7A atau FISIKA10. Guru dapat membuat kelas baru pada akun dengan peran Guru.</p>
+        </details>
+        <details class="faq">
+          <summary>Saya lupa nama panggilan saya.</summary>
+          <p>Versi prototipe belum memakai kata sandi, sehingga masuk hanya memakai nama panggilan yang sama saat mendaftar. Bila lupa, daftar ulang dengan nama baru atau coba Akun Demo.</p>
+        </details>
+
+        <p class="teks-redup">Lihat juga <a href="tentang.html">Tentang SAINITY</a> dan <a href="privasi.html">Kebijakan Privasi</a>.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (sama di semua halaman) ===== -->
+  <footer class="footer-situs">
+    <div class="footer-isi">
+      <nav class="footer-menu" aria-label="Menu footer">
+        <a href="bantuan.html">Bantuan</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="tentang.html">Tentang SAINITY</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="privasi.html">Kebijakan Privasi</a>
+      </nav>
+      <p class="footer-slogan">SAINITY &middot; Explore. Discover. Level Up.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: data dan fungsi umum dimuat lebih dulu ===== -->
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/vendor/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cloud.js"></script>
+</body>
+</html>

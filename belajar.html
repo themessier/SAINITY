@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAINITY: website pembelajaran IPAS dan sains berbasis gamifikasi untuk SD, SMP, dan SMA.">
+  <title>Halaman Belajar - SAINITY</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/belajar.css">
+</head>
+<body data-halaman="katalog">
+
+  <!-- ===== HEADER / BILAH NAVIGASI (sama di semua halaman) ===== -->
+  <header id="header-situs" class="header-situs">
+    <div class="header-isi">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-atom.svg" alt="" width="40" height="40">
+        <span>SAINITY</span>
+      </a>
+      <button id="tombol-menu" class="tombol-menu" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu-utama" class="menu-utama" aria-label="Menu utama">
+        <a href="index.html" data-menu="beranda">Beranda</a>
+        <a href="katalog.html" data-menu="katalog">Katalog Materi</a>
+        <a href="misi.html" data-menu="misi">Misi Belajar</a>
+        <a href="peringkat.html" data-menu="peringkat">Papan Peringkat</a>
+        <a href="progres.html" data-menu="progres">Progres Saya</a>
+        <a href="kelas.html" data-menu="kelas">Kelas</a>
+      </nav>
+      <!-- Diisi otomatis oleh app.js: tombol Masuk/Daftar atau indikator level dan XP -->
+      <div id="nav-akun" class="nav-akun"></div>
+    </div>
+  </header>
+
+  <main id="isi-utama">
+
+    <div class="container">
+      <nav id="remah-belajar" class="remah" aria-label="Remah roti">
+        <a href="katalog.html">Katalog Materi</a>
+      </nav>
+
+      <!-- Tiga kolom: Langkah Topik | Konten | XP dan Misi -->
+      <div class="belajar-tata">
+
+        <!-- Kolom kiri: Langkah Topik -->
+        <aside class="kartu kolom-kiri" aria-labelledby="judul-langkah-kiri">
+          <h2 id="judul-langkah-kiri">Langkah Topik</h2>
+          <ul id="langkah-topik" class="daftar-langkah"></ul>
+          <div class="progres-topik">
+            <p class="teks-kecil teks-redup">Progres topik</p>
+            <div id="bar-topik"></div>
+            <strong id="persen-topik" class="teks-biru">0%</strong>
+          </div>
+          <div class="hadiah">
+            <strong>Hadiah topik</strong>
+            <p class="xp-besar">+120 XP</p>
+            <small>Badge Penakluk Topik</small>
+          </div>
+        </aside>
+
+        <!-- Kolom tengah: tab konten -->
+        <section class="kolom-tengah" aria-label="Konten belajar">
+          <h1 id="judul-belajar" class="judul-belajar">Memuat ...</h1>
+          <div class="tab-daftar tab-empat" role="tablist" aria-label="Jenis konten">
+            <button class="tab" type="button" role="tab" data-tab="materi">Materi</button>
+            <button class="tab" type="button" role="tab" data-tab="video">Video</button>
+            <button class="tab" type="button" role="tab" data-tab="simulasi">Simulasi</button>
+            <button class="tab" type="button" role="tab" data-tab="kuis">Kuis</button>
+          </div>
+          <div class="tab-panel" data-panel="materi" id="panel-materi"></div>
+          <div class="tab-panel" data-panel="video" id="panel-video"></div>
+          <div class="tab-panel" data-panel="simulasi" id="panel-simulasi"></div>
+          <div class="tab-panel" data-panel="kuis" id="panel-kuis"></div>
+        </section>
+
+        <!-- Kolom kanan: XP sesi, misi, peringkat -->
+        <aside class="kolom-kanan" aria-label="XP dan misi">
+          <div class="kartu">
+            <h2>XP Sesi Ini</h2>
+            <p id="xp-sesi" class="xp-besar xp-sesi">+0 XP</p>
+            <p id="level-sesi" class="teks-redup">Masuk untuk mengumpulkan XP</p>
+            <div id="bar-level"></div>
+            <p id="xp-total" class="teks-kecil teks-redup"></p>
+          </div>
+          <div class="kartu">
+            <h2>Misi &amp; Peringkat</h2>
+            <p id="misi-sesi" class="teks-redup">Misi hari ini: -</p>
+            <div id="bar-misi"></div>
+            <h3 class="sub-judul">Peringkat Kelas</h3>
+            <ol id="peringkat-sesi" class="peringkat-mini"></ol>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (sama di semua halaman) ===== -->
+  <footer class="footer-situs">
+    <div class="footer-isi">
+      <nav class="footer-menu" aria-label="Menu footer">
+        <a href="bantuan.html">Bantuan</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="tentang.html">Tentang SAINITY</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="privasi.html">Kebijakan Privasi</a>
+      </nav>
+      <p class="footer-slogan">SAINITY &middot; Explore. Discover. Level Up.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: data dan fungsi umum dimuat lebih dulu ===== -->
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/vendor/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/belajar.js"></script>
+</body>
+</html>
